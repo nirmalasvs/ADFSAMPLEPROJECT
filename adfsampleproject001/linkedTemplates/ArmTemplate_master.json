@@ -23,6 +23,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'DS_SQL_TO_ADLS'"
 		},
+		"LS_DS_PARENT_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_DS_PARENT'"
+		},
 		"LS_DS_PQ_EX_TO_ADLS_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_DS_PQ_EX_TO_ADLS'"
@@ -47,6 +51,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'SqlServer1'"
 		},
+		"ls_ds_parent001_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_ds_parent001'"
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://straccdevinput001.dfs.core.windows.net/"
@@ -68,6 +76,18 @@
 			"defaultValue": "master"
 		},
 		"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ADMIN"
+		},
+		"LS_DS_PARENT_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"LS_DS_PARENT_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"LS_DS_PARENT_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "ADMIN"
 		},
@@ -118,6 +138,18 @@
 		"SqlServer1_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "Admin"
+		},
+		"ls_ds_parent001_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"ls_ds_parent001_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"ls_ds_parent001_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ADMIN"
 		},
 		"containerUri": {
 			"type": "string",
@@ -170,11 +202,17 @@
 					"DS_SQL_TO_ADLS_password": {
 						"value": "[parameters('DS_SQL_TO_ADLS_password')]"
 					},
+					"LS_DS_PARENT_password": {
+						"value": "[parameters('LS_DS_PARENT_password')]"
+					},
 					"LS_DS_SQL_password": {
 						"value": "[parameters('LS_DS_SQL_password')]"
 					},
 					"LS_DS_SQL001_password": {
 						"value": "[parameters('LS_DS_SQL001_password')]"
+					},
+					"ls_ds_parent001_password": {
+						"value": "[parameters('ls_ds_parent001_password')]"
 					},
 					"AzureDataLakeStorage1_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
@@ -212,6 +250,15 @@
 					"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
 						"value": "[parameters('DS_SQL_TO_ADLS_properties_typeProperties_userName')]"
 					},
+					"LS_DS_PARENT_properties_typeProperties_server": {
+						"value": "[parameters('LS_DS_PARENT_properties_typeProperties_server')]"
+					},
+					"LS_DS_PARENT_properties_typeProperties_database": {
+						"value": "[parameters('LS_DS_PARENT_properties_typeProperties_database')]"
+					},
+					"LS_DS_PARENT_properties_typeProperties_userName": {
+						"value": "[parameters('LS_DS_PARENT_properties_typeProperties_userName')]"
+					},
 					"LS_DS_SQL_properties_typeProperties_server": {
 						"value": "[parameters('LS_DS_SQL_properties_typeProperties_server')]"
 					},
@@ -229,10 +276,39 @@
 					},
 					"LS_DS_SQL001_properties_typeProperties_userName": {
 						"value": "[parameters('LS_DS_SQL001_properties_typeProperties_userName')]"
+					},
+					"ls_ds_parent001_properties_typeProperties_server": {
+						"value": "[parameters('ls_ds_parent001_properties_typeProperties_server')]"
+					},
+					"ls_ds_parent001_properties_typeProperties_database": {
+						"value": "[parameters('ls_ds_parent001_properties_typeProperties_database')]"
+					},
+					"ls_ds_parent001_properties_typeProperties_userName": {
+						"value": "[parameters('ls_ds_parent001_properties_typeProperties_userName')]"
 					}
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "adfsampleproject001_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adfsampleproject001_ArmTemplate_0')]"
+			]
 		}
 	]
 }

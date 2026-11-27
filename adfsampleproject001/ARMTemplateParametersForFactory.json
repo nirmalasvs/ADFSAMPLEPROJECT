@@ -17,6 +17,9 @@
 		"DS_SQL_TO_ADLS_password": {
 			"value": ""
 		},
+		"LS_DS_PARENT_password": {
+			"value": ""
+		},
 		"LS_DS_PQ_EX_TO_ADLS_accountKey": {
 			"value": ""
 		},
@@ -35,6 +38,9 @@
 		"SqlServer1_password": {
 			"value": ""
 		},
+		"ls_ds_parent001_password": {
+			"value": ""
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"value": "https://straccdevinput001.dfs.core.windows.net/"
 		},
@@ -51,6 +57,15 @@
 			"value": "master"
 		},
 		"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_DS_PARENT_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_DS_PARENT_properties_typeProperties_database": {
+			"value": "master"
+		},
+		"LS_DS_PARENT_properties_typeProperties_userName": {
 			"value": "ADMIN"
 		},
 		"LS_DS_PQ_EX_TO_ADLS_properties_typeProperties_url": {
@@ -88,6 +103,15 @@
 		},
 		"SqlServer1_properties_typeProperties_userName": {
 			"value": "Admin"
+		},
+		"ls_ds_parent001_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"ls_ds_parent001_properties_typeProperties_database": {
+			"value": "master"
+		},
+		"ls_ds_parent001_properties_typeProperties_userName": {
+			"value": "ADMIN"
 		}
 	}
 }
