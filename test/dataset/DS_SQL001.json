@@ -1,0 +1,17 @@
+{
+	"name": "DS_SQL001",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DS_SQL001",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "spt_monitor"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
