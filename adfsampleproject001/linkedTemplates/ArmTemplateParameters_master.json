@@ -1,0 +1,99 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adfsampleproject001"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"value": ""
+		},
+		"DS_SQL_TO_ADLS_password": {
+			"value": ""
+		},
+		"LS_DS_PQ_EX_TO_ADLS_accountKey": {
+			"value": ""
+		},
+		"LS_DS_SQL_password": {
+			"value": ""
+		},
+		"LS_DS_SQL001_password": {
+			"value": ""
+		},
+		"LS_EX_TO_ADLS_accountKey": {
+			"value": ""
+		},
+		"LS_EX_TO_ADLS2_accountKey": {
+			"value": ""
+		},
+		"SqlServer1_password": {
+			"value": ""
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://straccdevinput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_server": {
+			"value": "DESKTOP-69HMMA4"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_database": {
+			"value": "master"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_DS_PQ_EX_TO_ADLS_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"LS_DS_SQL_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_DS_SQL_properties_typeProperties_database": {
+			"value": "master"
+		},
+		"LS_DS_SQL_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_DS_SQL001_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_DS_SQL001_properties_typeProperties_database": {
+			"value": "master"
+		},
+		"LS_DS_SQL001_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_EX_TO_ADLS_properties_typeProperties_url": {
+			"value": "https://straccdevinput001.dfs.core.windows.net/"
+		},
+		"LS_EX_TO_ADLS2_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"SqlServer1_properties_typeProperties_server": {
+			"value": "DESKTOP-69HMMA4"
+		},
+		"SqlServer1_properties_typeProperties_database": {
+			"value": "AdventureWorksLT2025"
+		},
+		"SqlServer1_properties_typeProperties_userName": {
+			"value": "Admin"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

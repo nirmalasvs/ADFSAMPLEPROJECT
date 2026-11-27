@@ -1,0 +1,238 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adfsampleproject001"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
+		},
+		"AzureDataLakeStorage2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage2'"
+		},
+		"AzureDataLakeStorage3_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage3'"
+		},
+		"DS_SQL_TO_ADLS_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'DS_SQL_TO_ADLS'"
+		},
+		"LS_DS_PQ_EX_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_DS_PQ_EX_TO_ADLS'"
+		},
+		"LS_DS_SQL_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_DS_SQL'"
+		},
+		"LS_DS_SQL001_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_DS_SQL001'"
+		},
+		"LS_EX_TO_ADLS_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_EX_TO_ADLS'"
+		},
+		"LS_EX_TO_ADLS2_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_EX_TO_ADLS2'"
+		},
+		"SqlServer1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'SqlServer1'"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevinput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "DESKTOP-69HMMA4"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ADMIN"
+		},
+		"LS_DS_PQ_EX_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"LS_DS_SQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"LS_DS_SQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"LS_DS_SQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ADMIN"
+		},
+		"LS_DS_SQL001_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"LS_DS_SQL001_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "master"
+		},
+		"LS_DS_SQL001_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ADMIN"
+		},
+		"LS_EX_TO_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevinput001.dfs.core.windows.net/"
+		},
+		"LS_EX_TO_ADLS2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"SqlServer1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "DESKTOP-69HMMA4"
+		},
+		"SqlServer1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "AdventureWorksLT2025"
+		},
+		"SqlServer1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Admin"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adfsampleproject001_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AzureDataLakeStorage1_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage1_accountKey')]"
+					},
+					"AzureDataLakeStorage2_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage2_accountKey')]"
+					},
+					"AzureDataLakeStorage3_accountKey": {
+						"value": "[parameters('AzureDataLakeStorage3_accountKey')]"
+					},
+					"LS_DS_PQ_EX_TO_ADLS_accountKey": {
+						"value": "[parameters('LS_DS_PQ_EX_TO_ADLS_accountKey')]"
+					},
+					"LS_EX_TO_ADLS_accountKey": {
+						"value": "[parameters('LS_EX_TO_ADLS_accountKey')]"
+					},
+					"LS_EX_TO_ADLS2_accountKey": {
+						"value": "[parameters('LS_EX_TO_ADLS2_accountKey')]"
+					},
+					"SqlServer1_password": {
+						"value": "[parameters('SqlServer1_password')]"
+					},
+					"DS_SQL_TO_ADLS_password": {
+						"value": "[parameters('DS_SQL_TO_ADLS_password')]"
+					},
+					"LS_DS_SQL_password": {
+						"value": "[parameters('LS_DS_SQL_password')]"
+					},
+					"LS_DS_SQL001_password": {
+						"value": "[parameters('LS_DS_SQL001_password')]"
+					},
+					"AzureDataLakeStorage1_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage2_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage2_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeStorage3_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage3_properties_typeProperties_url')]"
+					},
+					"LS_DS_PQ_EX_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_DS_PQ_EX_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_EX_TO_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_EX_TO_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_EX_TO_ADLS2_properties_typeProperties_url": {
+						"value": "[parameters('LS_EX_TO_ADLS2_properties_typeProperties_url')]"
+					},
+					"SqlServer1_properties_typeProperties_server": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_server')]"
+					},
+					"SqlServer1_properties_typeProperties_database": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_database')]"
+					},
+					"SqlServer1_properties_typeProperties_userName": {
+						"value": "[parameters('SqlServer1_properties_typeProperties_userName')]"
+					},
+					"DS_SQL_TO_ADLS_properties_typeProperties_server": {
+						"value": "[parameters('DS_SQL_TO_ADLS_properties_typeProperties_server')]"
+					},
+					"DS_SQL_TO_ADLS_properties_typeProperties_database": {
+						"value": "[parameters('DS_SQL_TO_ADLS_properties_typeProperties_database')]"
+					},
+					"DS_SQL_TO_ADLS_properties_typeProperties_userName": {
+						"value": "[parameters('DS_SQL_TO_ADLS_properties_typeProperties_userName')]"
+					},
+					"LS_DS_SQL_properties_typeProperties_server": {
+						"value": "[parameters('LS_DS_SQL_properties_typeProperties_server')]"
+					},
+					"LS_DS_SQL_properties_typeProperties_database": {
+						"value": "[parameters('LS_DS_SQL_properties_typeProperties_database')]"
+					},
+					"LS_DS_SQL_properties_typeProperties_userName": {
+						"value": "[parameters('LS_DS_SQL_properties_typeProperties_userName')]"
+					},
+					"LS_DS_SQL001_properties_typeProperties_server": {
+						"value": "[parameters('LS_DS_SQL001_properties_typeProperties_server')]"
+					},
+					"LS_DS_SQL001_properties_typeProperties_database": {
+						"value": "[parameters('LS_DS_SQL001_properties_typeProperties_database')]"
+					},
+					"LS_DS_SQL001_properties_typeProperties_userName": {
+						"value": "[parameters('LS_DS_SQL001_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
