@@ -1,0 +1,16 @@
+{
+	"name": "ds_parent001",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_ds_parent001",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "spt_values"
+		}
+	}
+}
