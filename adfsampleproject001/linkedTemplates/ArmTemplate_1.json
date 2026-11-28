@@ -138,6 +138,36 @@
 							},
 							"firstRowOnly": false
 						}
+					},
+					{
+						"name": "ForEachsqldata",
+						"type": "ForEach",
+						"dependsOn": [
+							{
+								"activity": "Lookupsqldata",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"items": {
+								"value": "@activity('Lookupsqldata').output.value",
+								"type": "Expression"
+							},
+							"activities": [
+								{
+									"name": "Wait1",
+									"type": "Wait",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"waitTimeInSeconds": 1
+									}
+								}
+							]
+						}
 					}
 				],
 				"policy": {
