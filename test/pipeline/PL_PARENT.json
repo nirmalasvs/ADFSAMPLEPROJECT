@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Lookupsqldata",
+				"name": "LKUP_SQLTBL_WATERMARK_DW",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
@@ -17,22 +17,23 @@
 				"typeProperties": {
 					"source": {
 						"type": "SqlServerSource",
+						"sqlReaderQuery": "SELECT TableSchema, TableName, WatermarkColumn, LastLoadValue \nFROM dbo.ADF_Watermark_Table;",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
 					"dataset": {
-						"referenceName": "DS_SQL001",
+						"referenceName": "DS_SQLSERVER_TBLLKUP",
 						"type": "DatasetReference"
 					},
 					"firstRowOnly": false
 				}
 			},
 			{
-				"name": "ForEachsqldata",
+				"name": "ForEachSQLTable",
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "Lookupsqldata",
+						"activity": "LKUP_SQLTBL_WATERMARK_DW",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -41,17 +42,23 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Lookupsqldata').output.value",
+						"value": "@activity('LKUP_SQLTBL_WATERMARK_DW').output.value",
 						"type": "Expression"
 					},
 					"activities": [
 						{
-							"name": "Wait1",
-							"type": "Wait",
+							"name": "Execute Pipeline1",
+							"type": "ExecutePipeline",
 							"dependsOn": [],
-							"userProperties": [],
+							"policy": {
+								"secureInput": false
+							},
 							"typeProperties": {
-								"waitTimeInSeconds": 1
+								"pipeline": {
+									"referenceName": "PL_CHILD",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
 							}
 						}
 					]
