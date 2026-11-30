@@ -2,7 +2,7 @@
 	"name": "LS_sqltable_parquent1",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureDataLakeStorage5",
+			"referenceName": "LS_Sqltable_parquent1",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
@@ -15,7 +15,10 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "@concat(dataset().TableName,'_',formatDateTime(utcNow(),'yyyyMMddHHmmss'),'.parquet')",
+				"fileName": {
+					"value": "@concat(dataset().TableName,'_',formatDateTime(utcNow(),'yyyyMMddHHmmss'),'.parquet')",
+					"type": "Expression"
+				},
 				"folderPath": {
 					"value": "@concat(dataset().TableName,'/',formatDateTime(utcNow(),'yyyy/MM/dd'))\n",
 					"type": "Expression"

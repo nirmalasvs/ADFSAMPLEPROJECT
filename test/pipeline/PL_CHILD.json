@@ -30,7 +30,17 @@
 					},
 					"dataset": {
 						"referenceName": "DS_SQLSERVER_TBLLKUP",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"SchemaName": {
+								"value": "@pipeline().parameters.TableSchema",
+								"type": "Expression"
+							},
+							"TableName": {
+								"value": "@pipeline().parameters.TableName",
+								"type": "Expression"
+							}
+						}
 					}
 				}
 			},
@@ -45,6 +55,7 @@
 						]
 					}
 				],
+				"userProperties": [],
 				"typeProperties": {
 					"expression": {
 						"value": "@or(equals(pipeline().parameters.LastLoadValue, null), \ngreater(int(activity('LKUP_MAX_VALUE').output.firstRow.MaxValue), \nint(pipeline().parameters.LastLoadValue)))\n",
@@ -95,13 +106,29 @@
 							"inputs": [
 								{
 									"referenceName": "DS_LKUP_MAX_VALUE",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"SchemaName": {
+											"value": "@pipeline().parameters.TableSchema",
+											"type": "Expression"
+										},
+										"TableName": {
+											"value": "@pipeline().parameters.TableName",
+											"type": "Expression"
+										}
+									}
 								}
 							],
 							"outputs": [
 								{
 									"referenceName": "LS_sqltable_parquent1",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"TableName": {
+											"value": "@pipeline().parameters.TableName",
+											"type": "Expression"
+										}
+									}
 								}
 							]
 						},
@@ -125,7 +152,21 @@
 									"referenceName": "pipeline1",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true
+								"waitOnCompletion": true,
+								"parameters": {
+									"TableSchema": {
+										"value": "@pipeline().parameters.TableSchema",
+										"type": "Expression"
+									},
+									"TableName": {
+										"value": "@pipeline().parameters.TableName",
+										"type": "Expression"
+									},
+									"WatermarkColumn": {
+										"value": "@pipeline().parameters.WatermarkColumn",
+										"type": "Expression"
+									}
+								}
 							}
 						}
 					]
@@ -139,16 +180,11 @@
 			"TableName": {
 				"type": "String"
 			},
-			"WaterMarkColumn": {
+			"WatermarkColumn": {
 				"type": "String"
 			},
 			"LastLoadValue": {
-				"type": "Int"
-			}
-		},
-		"variables": {
-			"WatermarkColumn": {
-				"type": "String"
+				"type": "string"
 			}
 		},
 		"annotations": []
