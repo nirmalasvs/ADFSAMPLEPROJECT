@@ -14,6 +14,12 @@
 		"AzureDataLakeStorage3_accountKey": {
 			"value": ""
 		},
+		"AzureDataLakeStorage4_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage5_accountKey": {
+			"value": ""
+		},
 		"DS_SQL_TO_ADLS_password": {
 			"value": ""
 		},
@@ -35,6 +41,18 @@
 		"LS_EX_TO_ADLS2_accountKey": {
 			"value": ""
 		},
+		"LS_LKUP_MAX_VALUE_password": {
+			"value": ""
+		},
+		"LS_SP_UPDATE_password": {
+			"value": ""
+		},
+		"LS_SQLSERVER_TBLLKUP_password": {
+			"value": ""
+		},
+		"LS_Sqltable_parquent1_accountKey": {
+			"value": ""
+		},
 		"SqlServer1_password": {
 			"value": ""
 		},
@@ -48,6 +66,12 @@
 			"value": "https://straccdevoutput001.dfs.core.windows.net/"
 		},
 		"AzureDataLakeStorage3_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage4_properties_typeProperties_url": {
+			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage5_properties_typeProperties_url": {
 			"value": "https://straccdevoutput001.dfs.core.windows.net/"
 		},
 		"DS_SQL_TO_ADLS_properties_typeProperties_server": {
@@ -94,6 +118,36 @@
 		},
 		"LS_EX_TO_ADLS2_properties_typeProperties_url": {
 			"value": "https://straccdevoutput001.dfs.core.windows.net/"
+		},
+		"LS_LKUP_MAX_VALUE_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_LKUP_MAX_VALUE_properties_typeProperties_database": {
+			"value": "adfmigrationdb"
+		},
+		"LS_LKUP_MAX_VALUE_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_SP_UPDATE_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_SP_UPDATE_properties_typeProperties_database": {
+			"value": "adfmigrationdb"
+		},
+		"LS_SP_UPDATE_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_database": {
+			"value": "adfmigrationdb"
+		},
+		"LS_SQLSERVER_TBLLKUP_properties_typeProperties_userName": {
+			"value": "ADMIN"
+		},
+		"LS_Sqltable_parquent1_properties_typeProperties_url": {
+			"value": "https://straccdevinput001.dfs.core.windows.net/"
 		},
 		"SqlServer1_properties_typeProperties_server": {
 			"value": "DESKTOP-69HMMA4"
