@@ -941,11 +941,6 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
-				"variables": {
-					"Lookup1": {
-						"type": "Boolean"
-					}
-				},
 				"annotations": []
 			},
 			"dependsOn": [
