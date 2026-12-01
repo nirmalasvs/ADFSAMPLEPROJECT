@@ -87,11 +87,6 @@
 				}
 			}
 		],
-		"variables": {
-			"Lookup1": {
-				"type": "Boolean"
-			}
-		},
 		"annotations": []
 	}
 }
