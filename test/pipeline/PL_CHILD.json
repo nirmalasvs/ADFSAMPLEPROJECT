@@ -145,7 +145,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"pipeline": {
-									"referenceName": "pipeline1",
+									"referenceName": "PL_SP",
 									"type": "PipelineReference"
 								},
 								"waitOnCompletion": true,
